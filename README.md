@@ -29,6 +29,20 @@ For local use, install the packages listed in `requirements.txt` with `pip`. The
 - Try degree-2 and degree-3 Polynomial Regression with 5-fold and 15-fold cross-validation. The feature creation, scaling, and model are kept together in a pipeline to avoid data leakage between folds.
 - Use residual plots to see how each model's predictions differ from actual values.
 
+## Machine-learning workflow
+
+The notebook uses the following common stages of a regression workflow:
+
+| Notebook steps | Common name | What happens |
+| --- | --- | --- |
+| 2-4 | Environment setup and data loading | Import the tools, locate or upload the dataset, and load it as a DataFrame. |
+| 5-11 | Exploratory Data Analysis (EDA) | Check missing values and duplicates, review data types and statistics, visualize distributions and correlations, and investigate relationships between features. |
+| 12 | Data splitting | Divide the observations into training and testing sets. |
+| 13-14 | Baseline modeling and evaluation | Train Linear Regression models and measure MAE, RMSE, and R². |
+| 15 | Feature engineering, preprocessing, and pipeline modeling | Create polynomial features, scale them, and combine the preprocessing and Linear Regression model in a scikit-learn pipeline. |
+| 15 | Cross-validation | Use K-fold cross-validation to assess Polynomial Regression across multiple folds. |
+| 14B and 16 | Residual analysis | Plot residuals to diagnose prediction errors and check whether model assumptions appear reasonable. |
+
 ## Results at a glance
 
 Linear Regression was evaluated on one test split:
