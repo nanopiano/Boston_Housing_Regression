@@ -47,7 +47,7 @@ These results are not a direct apples-to-apples comparison: Linear Regression us
 
 The dataset has 506 rows and 14 columns: 13 features and `MEDV`, the median home value in thousands of dollars. It has no missing values or duplicate rows.
 
-One feature, `B`, is based on the proportion of Black residents. Scikit-learn removed this dataset from its built-in loaders in version 1.2 because of ethical concerns. This project uses the dataset only to practice a regression workflow; it should not be used to draw conclusions about housing or people.
+This project uses the dataset only to practice a regression workflow; it should not be used to draw conclusions about housing or people.
 
 ## Tools
 
