@@ -1,67 +1,58 @@
 # Boston Housing Price Regression
 
-This notebook predicts median home values from the Boston Housing data. It starts with exploratory analysis, then trains Linear Regression at three training sizes and Polynomial Regression with cross validation. It compares them with error measures and residual plots.
+This project explores how well regression models can estimate Boston-area home values. The notebook takes you through the data, builds a few models, and looks at where their predictions go wrong.
 
-## Dataset
+## Get started
 
-The data has 506 rows and 14 columns. Thirteen columns are predictive features and MEDV is the target, the median home value in thousands of US dollars. There are no missing values and no duplicate rows.
+The notebook is set up for Google Colab. You can [open it in Colab](https://colab.research.google.com/github/nanopiano/Boston_Housing_Regression/blob/main/notebooks/boston_housing_regression.ipynb) or browse the [notebook on GitHub](notebooks/boston_housing_regression.ipynb).
 
-The data is not included in this repository. The original source is the UCI Housing page at http://archive.ics.uci.edu/ml/datasets/Housing.
+The dataset is not stored in this repository. The notebook expects a `.pickle` file containing a Python dictionary with:
 
-A note on the data. One feature, B, is built from the proportion of Black residents. Scikit learn removed this dataset from its built in loaders in version 1.2 because of ethical concerns. This project uses it only to practice the regression workflow and does not draw conclusions about housing.
+- `dataframe`: the housing data as a pandas DataFrame
+- `description`: the dataset's description as text
 
-## What the notebook does
+In Colab, the notebook looks for that file in `MyDrive/Lab2/datasets`. If it is not there, it asks you to upload one and saves it to that folder. Keep just one `.pickle` file in the folder. The original dataset is available from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/53/housing).
 
-1. Checks data types, feature statistics, the target distribution and missing values.
-2. Plots the correlation between features and between each feature and MEDV.
-3. Investigates why RAD and TAX correlate so strongly. They correlate at 0.910. After removing the 132 records where RAD equals 24, the correlation drops to 0.188. One block of records drives most of the relationship.
-4. Trains Linear Regression on 40, 60 and 80 percent of the data with random seed 42.
-5. Trains Polynomial Regression of degree 2 and 3 with 5 fold and 15 fold cross validation. Feature creation, scaling and the model sit inside one pipeline so the validation fold never leaks into training.
-6. Plots residuals for every experiment.
+To run the project:
 
-## Results
+1. Open the notebook in Colab using the link above.
+2. Make the dataset available as described above.
+3. Run the cells from top to bottom.
 
-Linear Regression on a single test split
+For local use, install the packages listed in `requirements.txt` with `pip`. The notebook uses Google Colab's Drive and upload features, so replace those data-loading steps with a local file path before running it outside Colab.
 
-At 40 percent training data the test errors were MAE 3.418, RMSE 4.925 and R squared 0.703.
+## What you'll explore
 
-At 60 percent they were MAE 3.301, RMSE 4.675 and R squared 0.712.
+- Inspect the data, check for missing values, and visualize the target and feature relationships.
+- Look at the unusually strong relationship between `RAD` and `TAX`. Their correlation is 0.910; excluding the 132 rows where `RAD` is 24 reduces it to 0.188.
+- Compare Linear Regression models trained on 40%, 60%, and 80% of the data.
+- Try degree-2 and degree-3 Polynomial Regression with 5-fold and 15-fold cross-validation. The feature creation, scaling, and model are kept together in a pipeline to avoid data leakage between folds.
+- Use residual plots to see how each model's predictions differ from actual values.
 
-At 80 percent they were MAE 3.192, RMSE 4.931 and R squared 0.668.
+## Results at a glance
 
-More training data did not improve every measure. MAE fell steadily while RMSE and R squared did not.
+Linear Regression was evaluated on one test split:
 
-Polynomial Regression with cross validation
+| Training data | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| 40% | 3.418 | 4.925 | 0.703 |
+| 60% | 3.301 | 4.675 | 0.712 |
+| 80% | 3.192 | 4.931 | 0.668 |
 
-Degree 2 with 15 folds gave an RMSE of 3.571 and an R squared of 0.846. Degree 3 became unstable. It produced very large errors and negative R squared values, which means it predicted worse than the average home value.
+Using more training data lowered MAE, but did not improve every metric. Degree-2 Polynomial Regression scored an RMSE of 3.571 and an R² of 0.846 with 15-fold cross-validation. Degree 3 was unstable, with very large errors and negative R² scores.
 
-## Limits of the comparison
+These results are not a direct apples-to-apples comparison: Linear Regression used a single test split, while Polynomial Regression used cross-validation. A fair comparison would evaluate both models on the same folds, so the results here do not prove that degree 2 is the better model.
 
-Linear Regression was scored on one test split and Polynomial Regression was scored with cross validation. The numbers are not a like for like comparison. A fair test would score both models on the same folds. Degree 2 looks promising but this notebook does not prove it is better.
+## A note about the data
 
-## How to run
+The dataset has 506 rows and 14 columns: 13 features and `MEDV`, the median home value in thousands of dollars. It has no missing values or duplicate rows.
 
-1. The notebook reads a pickle file that stores a dictionary with two keys. The key dataframe holds the data as a pandas DataFrame and the key description holds the dataset description text. To build one, load the 506 rows into a DataFrame and save the dictionary with pickle.
-2. Put the file in the Google Drive folder Lab2/datasets. The notebook also lets you upload the file when the folder is empty.
-3. Open the notebook in Google Colab. Choose File, then Open notebook, then the GitHub tab, and paste this repository address.
-4. Run the cells from top to bottom.
-
-To run locally, install the packages in requirements.txt with pip and change the Google Drive path in the data loading cell.
-
-## Repository layout
-
-```
-Boston_Housing_Regression
-    notebooks
-        boston_housing_regression.ipynb
-    README.md
-    requirements.txt
-```
+One feature, `B`, is based on the proportion of Black residents. Scikit-learn removed this dataset from its built-in loaders in version 1.2 because of ethical concerns. This project uses the dataset only to practice a regression workflow; it should not be used to draw conclusions about housing or people.
 
 ## Tools
 
-Python, pandas, NumPy, Matplotlib, Seaborn and scikit learn, run in Google Colab.
+Python, pandas, NumPy, Matplotlib, Seaborn, and scikit-learn.
 
 ## Author
 
-Nadeen Ahmad N.A
+Nadeen Ahmad (N.A.)
